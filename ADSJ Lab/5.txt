@@ -1,0 +1,111 @@
+public import java.util.*;
+
+// (a) Queue using Array
+class QueueArray<T> {
+    Object[] arr = new Object[5];
+    int front = 0, rear = -1;
+
+    void enqueue(T x) { arr[++rear] = x; }
+
+    T dequeue() { return (T) arr[front++]; }
+
+    void display() {
+        for(int i = front; i <= rear; i++)
+            System.out.print(arr[i] + " ");
+        System.out.println();
+    }
+}
+
+// Node for Linked List
+class Node<T> {
+    T data;
+    Node<T> next;
+
+    Node(T data) { this.data = data; }
+}
+
+// (b) Queue using Linked List
+class QueueLL<T> {
+    Node<T> front, rear;
+
+    void enqueue(T x) {
+        Node<T> n = new Node<>(x);
+        if(rear == null) front = rear = n;
+        else {
+            rear.next = n;
+            rear = n;
+        }
+    }
+
+    T dequeue() {
+        T x = front.data;
+        front = front.next;
+        return x;
+    }
+
+    void display() {
+        Node<T> temp = front;
+        while(temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
+
+// (c) Queue using ArrayList
+class QueueAL<T> {
+    ArrayList<T> list = new ArrayList<>();
+
+    void enqueue(T x) { list.add(x); }
+
+    T dequeue() { return list.remove(0); }
+
+    void display() { System.out.println(list); }
+}
+
+// (d) Queue using LinkedList
+class QueueLL2<T> {
+    LinkedList<T> list = new LinkedList<>();
+
+    void enqueue(T x) { list.addLast(x); }
+
+    T dequeue() { return list.removeFirst(); }
+
+    void display() { System.out.println(list); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Array Queue
+        QueueArray<Integer> q1 = new QueueArray<>();
+        q1.enqueue(10); q1.enqueue(20); q1.enqueue(30);
+        q1.dequeue();
+        System.out.print("Array Queue: ");
+        q1.display();
+
+        // Linked List Queue
+        QueueLL<String> q2 = new QueueLL<>();
+        q2.enqueue("A"); q2.enqueue("B"); q2.enqueue("C");
+        q2.dequeue();
+        System.out.print("LL Queue: ");
+        q2.display();
+
+        // ArrayList Queue
+        QueueAL<Double> q3 = new QueueAL<>();
+        q3.enqueue(1.1); q3.enqueue(2.2); q3.enqueue(3.3);
+        q3.dequeue();
+        System.out.print("ArrayList Queue: ");
+        q3.display();
+
+        // LinkedList Queue
+        QueueLL2<Integer> q4 = new QueueLL2<>();
+        q4.enqueue(5); q4.enqueue(6); q4.enqueue(7);
+        q4.dequeue();
+        System.out.print("LinkedList Queue: ");
+        q4.display();
+    }
+} 5 {
+    
+}

@@ -1,0 +1,36 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        // TreeSet acts like BST (sorted order)
+        TreeSet<Integer> tree = new TreeSet<>();
+
+        tree.add(50);
+        tree.add(30);
+        tree.add(70);
+        tree.add(20);
+        tree.add(40);
+
+        // Inorder (default sorted)
+        System.out.print("Inorder: ");
+        for(int x : tree)
+            System.out.print(x + " ");
+
+        System.out.println();
+
+        // Preorder (approx using list)
+        System.out.print("Preorder: ");
+        ArrayList<Integer> list = new ArrayList<>(tree);
+        for(int x : list)
+            System.out.print(x + " ");
+
+        System.out.println();
+
+        // Postorder (reverse order)
+        System.out.print("Postorder: ");
+        Iterator<Integer> it = tree.descendingIterator();
+        while(it.hasNext())
+            System.out.print(it.next() + " ");
+    }
+}

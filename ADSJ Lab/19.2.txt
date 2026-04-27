@@ -1,0 +1,17 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {30, 10, 20, 5};
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+        for(int x : arr)
+            pq.add(x);
+
+        System.out.print("Sorted: ");
+        while(!pq.isEmpty())
+            System.out.print(pq.poll() + " ");
+    }
+}

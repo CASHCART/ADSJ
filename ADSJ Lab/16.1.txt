@@ -1,0 +1,79 @@
+class Node<T extends Comparable<T>> {
+    T data;
+    Node<T> left, right;
+
+    Node(T data) {
+        this.data = data;
+        left = right = null;
+    }
+}
+
+class BST<T extends Comparable<T>> {
+    Node<T> root;
+
+    // Insert
+    Node<T> insert(Node<T> root, T key) {
+        if(root == null)
+            return new Node<>(key);
+
+        if(key.compareTo(root.data) < 0)
+            root.left = insert(root.left, key);
+        else
+            root.right = insert(root.right, key);
+
+        return root;
+    }
+
+    // Inorder (LNR)
+    void inorder(Node<T> root) {
+        if(root != null) {
+            inorder(root.left);
+            System.out.print(root.data + " ");
+            inorder(root.right);
+        }
+    }
+
+    // Preorder (NLR)
+    void preorder(Node<T> root) {
+        if(root != null) {
+            System.out.print(root.data + " ");
+            preorder(root.left);
+            preorder(root.right);
+        }
+    }
+
+    // Postorder (LRN)
+    void postorder(Node<T> root) {
+        if(root != null) {
+            postorder(root.left);
+            postorder(root.right);
+            System.out.print(root.data + " ");
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        BST<Integer> tree = new BST<>();
+
+        tree.root = tree.insert(tree.root, 50);
+        tree.root = tree.insert(tree.root, 30);
+        tree.root = tree.insert(tree.root, 70);
+        tree.root = tree.insert(tree.root, 20);
+        tree.root = tree.insert(tree.root, 40);
+
+        System.out.print("Inorder: ");
+        tree.inorder(tree.root);
+
+        System.out.println();
+
+        System.out.print("Preorder: ");
+        tree.preorder(tree.root);
+
+        System.out.println();
+
+        System.out.print("Postorder: ");
+        tree.postorder(tree.root);
+    }
+}

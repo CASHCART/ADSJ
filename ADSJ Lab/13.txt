@@ -1,0 +1,45 @@
+import java.util.*;
+
+class Person {
+    String name;
+    int age;
+    double income;
+
+    Person(String name, int age, double income) {
+        this.name = name;
+        this.age = age;
+        this.income = income;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Person> list = new ArrayList<>();
+
+        list.add(new Person("A", 65, 9000));
+        list.add(new Person("B", 70, 15000));
+        list.add(new Person("C", 55, 8000));
+        list.add(new Person("D", 62, 7000));
+
+        // Set B: age > 60
+        ArrayList<Person> B = new ArrayList<>();
+        for(Person p : list) {
+            if(p.age > 60) B.add(p);
+        }
+
+        // Set C: income < 10000
+        ArrayList<Person> C = new ArrayList<>();
+        for(Person p : list) {
+            if(p.income < 10000) C.add(p);
+        }
+
+        // Intersection (B ∩ C)
+        System.out.println("Intersection:");
+        for(Person p : B) {
+            if(C.contains(p)) {
+                System.out.println(p.name);
+            }
+        }
+    }
+}

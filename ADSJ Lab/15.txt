@@ -1,0 +1,100 @@
+import java.util.*;
+
+class DictionaryAll {
+
+    // Linear List
+    ArrayList<Integer> linear = new ArrayList<>();
+
+    // Sorted List
+    ArrayList<Integer> sorted = new ArrayList<>();
+
+    // Hash table (for probing)
+    int[] table = new int[10];
+
+    // Separate Chaining
+    LinkedList<Integer>[] chain = new LinkedList[10];
+
+    DictionaryAll() {
+        Arrays.fill(table, -1);
+
+        for(int i = 0; i < 10; i++)
+            chain[i] = new LinkedList<>();
+    }
+
+    int hash(int key) {
+        return key % 10;
+    }
+
+    // Linear List
+    void insertLinear(int key) {
+        linear.add(key);
+    }
+
+    // Sorted List
+    void insertSorted(int key) {
+        sorted.add(key);
+        Collections.sort(sorted);
+    }
+
+    // Separate Chaining
+    void insertChaining(int key) {
+        int index = hash(key);
+        chain[index].add(key);
+    }
+
+    // Linear Probing
+    void insertLinearProbing(int key) {
+        int index = hash(key);
+        while(table[index] != -1)
+            index = (index + 1) % 10;
+        table[index] = key;
+    }
+
+    // Quadratic Probing
+    void insertQuadratic(int key) {
+        int index = hash(key);
+        int i = 1;
+        while(table[index] != -1) {
+            index = (index + i * i) % 10;
+            i++;
+        }
+        table[index] = key;
+    }
+
+    void display() {
+        System.out.println("Linear List: " + linear);
+        System.out.println("Sorted List: " + sorted);
+
+        System.out.print("Hash Table: ");
+        for(int x : table) System.out.print(x + " ");
+        System.out.println();
+
+        System.out.println("Chaining:");
+        for(int i = 0; i < 10; i++) {
+            System.out.println(i + " -> " + chain[i]);
+        }
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        DictionaryAll d = new DictionaryAll();
+
+        d.insertLinear(10);
+        d.insertLinear(5);
+
+        d.insertSorted(20);
+        d.insertSorted(15);
+
+        d.insertChaining(25);
+        d.insertChaining(35);
+
+        d.insertLinearProbing(10);
+        d.insertLinearProbing(20);
+
+        d.insertQuadratic(30);
+
+        d.display();
+    }
+}

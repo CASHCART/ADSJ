@@ -1,0 +1,44 @@
+class GenericMethods {
+
+    // Simple generic method
+    static <T> void printData(T data) {
+        System.out.println("Simple: " + data);
+    }
+
+    // Unbounded wildcard
+    static void showUnbounded(java.util.List<?> list) {
+        System.out.println("Unbounded: " + list);
+    }
+
+    // Upper bounded wildcard
+    static void showUpper(java.util.List<? extends Number> list) {
+        System.out.println("Upper: " + list);
+    }
+
+    // Lower bounded wildcard
+    static void showLower(java.util.List<? super Integer> list) {
+        System.out.println("Lower: " + list);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Simple generic method
+        GenericMethods.printData("Hello");
+        GenericMethods.printData(100);
+
+        java.util.List<Integer> intList = java.util.Arrays.asList(1, 2, 3);
+        java.util.List<Double> doubleList = java.util.Arrays.asList(1.1, 2.2);
+        java.util.List<Object> objList = java.util.Arrays.asList("A", "B");
+
+        // Unbounded
+        GenericMethods.showUnbounded(intList);
+
+        // Upper bounded
+        GenericMethods.showUpper(doubleList);
+
+        // Lower bounded
+        GenericMethods.showLower(objList);
+    }
+}

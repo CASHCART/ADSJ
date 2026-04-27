@@ -1,0 +1,108 @@
+public import java.util.*;
+
+// (a) Stack using Array
+class StackArray<T> {
+    Object[] arr = new Object[5];
+    int top = -1;
+
+    void push(T x) { arr[++top] = x; }
+
+    T pop() { return (T) arr[top--]; }
+
+    void display() {
+        for(int i = top; i >= 0; i--)
+            System.out.print(arr[i] + " ");
+        System.out.println();
+    }
+}
+
+// Node for Linked List
+class Node<T> {
+    T data;
+    Node<T> next;
+
+    Node(T data) { this.data = data; }
+}
+
+// (b) Stack using Linked List
+class StackLL<T> {
+    Node<T> top;
+
+    void push(T x) {
+        Node<T> n = new Node<>(x);
+        n.next = top;
+        top = n;
+    }
+
+    T pop() {
+        T x = top.data;
+        top = top.next;
+        return x;
+    }
+
+    void display() {
+        Node<T> temp = top;
+        while(temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
+
+// (c) Stack using ArrayList
+class StackAL<T> {
+    ArrayList<T> list = new ArrayList<>();
+
+    void push(T x) { list.add(x); }
+
+    T pop() { return list.remove(list.size()-1); }
+
+    void display() { System.out.println(list); }
+}
+
+// (d) Stack using LinkedList
+class StackLL2<T> {
+    LinkedList<T> list = new LinkedList<>();
+
+    void push(T x) { list.addFirst(x); }
+
+    T pop() { return list.removeFirst(); }
+
+    void display() { System.out.println(list); }
+}
+
+ class Main {
+    public static void main(String[] args) {
+
+        // Array Stack
+        StackArray<Integer> s1 = new StackArray<>();
+        s1.push(10); s1.push(20); s1.push(30);
+        s1.pop();
+        System.out.print("Array Stack: ");
+        s1.display();
+
+        // Linked List Stack
+        StackLL<String> s2 = new StackLL<>();
+        s2.push("A"); s2.push("B"); s2.push("C");
+        s2.pop();
+        System.out.print("LL Stack: ");
+        s2.display();
+
+        // ArrayList Stack
+        StackAL<Double> s3 = new StackAL<>();
+        s3.push(1.1); s3.push(2.2); s3.push(3.3);
+        s3.pop();
+        System.out.print("ArrayList Stack: ");
+        s3.display();
+
+        // LinkedList Stack
+        StackLL2<Integer> s4 = new StackLL2<>();
+        s4.push(5); s4.push(6); s4.push(7);
+        s4.pop();
+        System.out.print("LinkedList Stack: ");
+        s4.display();
+    }
+} 4 {
+    
+}

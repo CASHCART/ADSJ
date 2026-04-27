@@ -1,0 +1,72 @@
+class MaxHeap {
+    int[] heap = new int[20];
+    int size = 0;
+
+    void insert(int val) {
+        heap[size] = val;
+        int i = size;
+        size++;
+
+        // heapify up
+        while(i > 0 && heap[(i - 1) / 2] < heap[i]) {
+            int temp = heap[i];
+            heap[i] = heap[(i - 1) / 2];
+            heap[(i - 1) / 2] = temp;
+
+            i = (i - 1) / 2;
+        }
+    }
+
+    int deleteMax() {
+        int max = heap[0];
+        heap[0] = heap[size - 1];
+        size--;
+
+        heapifyDown(0);
+        return max;
+    }
+
+    void heapifyDown(int i) {
+        int largest = i;
+        int left = 2*i + 1;
+        int right = 2*i + 2;
+
+        if(left < size && heap[left] > heap[largest])
+            largest = left;
+
+        if(right < size && heap[right] > heap[largest])
+            largest = right;
+
+        if(largest != i) {
+            int temp = heap[i];
+            heap[i] = heap[largest];
+            heap[largest] = temp;
+
+            heapifyDown(largest);
+        }
+    }
+
+    void display() {
+        for(int i = 0; i < size; i++)
+            System.out.print(heap[i] + " ");
+        System.out.println();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        MaxHeap pq = new MaxHeap();
+
+        pq.insert(10);
+        pq.insert(30);
+        pq.insert(20);
+        pq.insert(5);
+
+        pq.display();
+
+        System.out.println("Deleted max: " + pq.deleteMax());
+
+        pq.display();
+    }
+}

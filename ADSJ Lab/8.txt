@@ -1,0 +1,30 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        // HashMap (no order)
+        HashMap<Integer, String> hm = new HashMap<>();
+        hm.put(3, "C");
+        hm.put(1, "A");
+        hm.put(2, "B");
+
+        System.out.println("HashMap: " + hm);
+
+        // LinkedHashMap (insertion order)
+        LinkedHashMap<Integer, String> lhm = new LinkedHashMap<>();
+        lhm.put(3, "C");
+        lhm.put(1, "A");
+        lhm.put(2, "B");
+
+        System.out.println("LinkedHashMap: " + lhm);
+
+        // TreeMap (sorted by key)
+        TreeMap<Integer, String> tm = new TreeMap<>();
+        tm.put(3, "C");
+        tm.put(1, "A");
+        tm.put(2, "B");
+
+        System.out.println("TreeMap: " + tm);
+    }
+}

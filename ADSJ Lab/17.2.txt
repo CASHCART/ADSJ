@@ -1,0 +1,18 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        TreeSet<Integer> avl = new TreeSet<>();
+
+        avl.add(10);
+        avl.add(20);
+        avl.add(30);
+        avl.add(40);
+        avl.add(50);
+
+        System.out.print("AVL (sorted): ");
+        for(int x : avl)
+            System.out.print(x + " ");
+    }
+}

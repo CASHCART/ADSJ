@@ -1,0 +1,48 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        // ArrayList
+        ArrayList<Integer> al = new ArrayList<>();
+        al.add(10);
+        al.add(20);
+        al.add(30);
+
+        System.out.print("Iterator (ArrayList): ");
+        Iterator<Integer> it = al.iterator();
+        while(it.hasNext()) {
+            System.out.print(it.next() + " ");
+        }
+
+        System.out.println();
+
+        System.out.print("ListIterator (ArrayList): ");
+        ListIterator<Integer> lit = al.listIterator();
+        while(lit.hasNext()) {
+            System.out.print(lit.next() + " ");
+        }
+
+        System.out.println();
+
+        // LinkedList
+        LinkedList<String> ll = new LinkedList<>();
+        ll.add("A");
+        ll.add("B");
+        ll.add("C");
+
+        System.out.print("Iterator (LinkedList): ");
+        Iterator<String> it2 = ll.iterator();
+        while(it2.hasNext()) {
+            System.out.print(it2.next() + " ");
+        }
+
+        System.out.println();
+
+        System.out.print("ListIterator (LinkedList): ");
+        ListIterator<String> lit2 = ll.listIterator();
+        while(lit2.hasNext()) {
+            System.out.print(lit2.next() + " ");
+        }
+    }
+}

@@ -1,0 +1,54 @@
+class Unbounded<T> {
+    T data;
+
+    Unbounded(T data) {
+        this.data = data;
+    }
+
+    void display() {
+        System.out.println("Unbounded: " + data);
+    }
+}
+
+// Bounded Generic (only Numbers allowed)
+class Bounded<T extends Number> {
+    T data;
+
+    Bounded(T data) {
+        this.data = data;
+    }
+
+    void display() {
+        System.out.println("Bounded: " + data);
+    }
+}
+
+// Multi-Bounded Generic
+class MultiBounded<T extends Number & Comparable<T>> {
+    T data;
+
+    MultiBounded(T data) {
+        this.data = data;
+    }
+
+    void display() {
+        System.out.println("MultiBounded: " + data);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Unbounded
+        Unbounded<String> u = new Unbounded<>("Hello");
+        u.display();
+
+        // Bounded
+        Bounded<Integer> b = new Bounded<>(100);
+        b.display();
+
+        // Multi-Bounded
+        MultiBounded<Integer> m = new MultiBounded<>(50);
+        m.display();
+    }
+}

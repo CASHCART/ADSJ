@@ -1,0 +1,34 @@
+interface MyInterface {
+    void display();
+}
+
+interface SingleParam {
+    void show(int x);
+}
+
+interface MultiParam {
+    int add(int a, int b);
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // (a) Zero-parameter lambda
+        MyInterface m = () -> System.out.println("Zero parameter lambda");
+        m.display();
+
+        // (b) Single parameter lambda
+        SingleParam s = (x) -> System.out.println("Value: " + x);
+        s.show(10);
+
+        // (c) Multi-parameter lambda
+        MultiParam mp = (a, b) -> a + b;
+        System.out.println("Sum: " + mp.add(5, 3));
+
+        // (d) Lambda with return statement
+        MultiParam mp2 = (a, b) -> {
+            return a * b;
+        };
+        System.out.println("Product: " + mp2.add(5, 3));
+    }
+}

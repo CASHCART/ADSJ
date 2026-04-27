@@ -1,0 +1,33 @@
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        // ArrayList
+        ArrayList<Integer> al = new ArrayList<>();
+        al.add(10);
+        al.add(20);
+        al.add(30);
+        al.remove(1);
+
+        System.out.println("ArrayList: " + al);
+
+        // LinkedList
+        LinkedList<String> ll = new LinkedList<>();
+        ll.add("A");
+        ll.add("B");
+        ll.add("C");
+        ll.removeFirst();
+
+        System.out.println("LinkedList: " + ll);
+
+        // Vector
+        Vector<Double> v = new Vector<>();
+        v.add(1.1);
+        v.add(2.2);
+        v.add(3.3);
+        v.remove(2);
+
+        System.out.println("Vector: " + v);
+    }
+}

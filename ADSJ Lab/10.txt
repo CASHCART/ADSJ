@@ -1,0 +1,30 @@
+import java.util.function.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        // Function (input -> output)
+        Function<Integer, Integer> f = x -> x * x;
+        System.out.println("Function: " + f.apply(5));
+
+        // Predicate (returns boolean)
+        Predicate<Integer> p = x -> x > 10;
+        System.out.println("Predicate: " + p.test(15));
+
+        // Consumer (takes input, no return)
+        Consumer<String> c = x -> System.out.println("Consumer: " + x);
+        c.accept("Hello");
+
+        // Supplier (no input, returns output)
+        Supplier<Double> s = () -> Math.random();
+        System.out.println("Supplier: " + s.get());
+
+        // BiFunction (2 inputs -> output)
+        BiFunction<Integer, Integer, Integer> bf = (a, b) -> a + b;
+        System.out.println("BiFunction: " + bf.apply(3, 4));
+
+        // BiPredicate (2 inputs -> boolean)
+        BiPredicate<Integer, Integer> bp = (a, b) -> a > b;
+        System.out.println("BiPredicate: " + bp.test(5, 3));
+    }
+}

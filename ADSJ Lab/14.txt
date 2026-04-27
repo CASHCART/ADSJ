@@ -1,0 +1,56 @@
+import java.util.*;
+import java.util.stream.*;
+
+class Product {
+    int id;
+    String name, type;
+    double price, rating;
+
+    Product(int id, String name, String type, double price, double rating) {
+        this.id = id;
+        this.name = name;
+        this.type = type;
+        this.price = price;
+        this.rating = rating;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        List<Product> list = Arrays.asList(
+            new Product(1, "P1", "Electronics", 15000, 4.5),
+            new Product(2, "P2", "Clothing", 5000, 3.8),
+            new Product(3, "P3", "Electronics", 20000, 4.8),
+            new Product(4, "P4", "Electronics", 8000, 4.2)
+        );
+
+        // (a) rating between 4 and 5
+        System.out.println("Rating 4-5:");
+        list.stream()
+            .filter(p -> p.rating >= 4 && p.rating <= 5)
+            .forEach(p -> System.out.println(p.name));
+
+        // (b) first n products price > 10000 (take 2)
+        System.out.println("Price > 10000:");
+        list.stream()
+            .filter(p -> p.price > 10000)
+            .limit(2)
+            .forEach(p -> System.out.println(p.name));
+
+        // (c) count by type
+        System.out.println("Count by type:");
+        Map<String, Long> map = list.stream()
+            .collect(Collectors.groupingBy(p -> p.type, Collectors.counting()));
+        System.out.println(map);
+
+        // (d) average rating of Electronics
+        System.out.println("Avg rating Electronics:");
+        double avg = list.stream()
+            .filter(p -> p.type.equals("Electronics"))
+            .mapToDouble(p -> p.rating)
+            .average()
+            .orElse(0);
+        System.out.println(avg);
+    }
+}

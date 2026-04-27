@@ -1,0 +1,31 @@
+import java.util.*;
+
+class Student {
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        // TreeMap with lambda comparator (descending order of id)
+        TreeMap<Student, String> map = new TreeMap<>(
+            (a, b) -> b.id - a.id
+        );
+
+        map.put(new Student(3, "C"), "CSE");
+        map.put(new Student(1, "A"), "ECE");
+        map.put(new Student(2, "B"), "IT");
+
+        // Display
+        for(Map.Entry<Student, String> e : map.entrySet()) {
+            Student s = e.getKey();
+            System.out.println(s.id + " " + s.name + " -> " + e.getValue());
+        }
+    }
+}
